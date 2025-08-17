@@ -17,7 +17,7 @@ from app.services.thumbnail import generate_thumbnail
 from app.services.user_client import get_user_info
 from app.services.comments_client import cascade_delete_comments
 
-STATIC_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'static'))
+STATIC_DIR = os.environ.get("STATIC_DIR", os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'static')))
 VIDEO_DIR = os.path.join(STATIC_DIR, 'videos')
 THUMBNAIL_DIR = os.path.join(STATIC_DIR, 'thumbnails')
 os.makedirs(VIDEO_DIR, exist_ok=True)
@@ -63,7 +63,11 @@ def stream_video(video_id: int):
     mime_type, _ = mimetypes.guess_type(video.video_path)
     def iterfile():
         with open(video.video_path, mode='rb') as file_like:
-            yield from file_like
+            while True:
+                chunk = file_like.read(1024 * 1024)  # 1MB chunks
+                if not chunk:
+                    break
+                yield chunk
     return StreamingResponse(iterfile(), media_type=mime_type or 'application/octet-stream')
 
 # Update metadata for a video
