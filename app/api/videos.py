@@ -53,13 +53,15 @@ def get_video_metadata(video_id: int):
 # Stream or download the video file
 @router.get('/videos/{video_id}/stream')
 def stream_video(video_id: int):
+    import mimetypes
     video = get_video_by_id(video_id)
     if not video or not os.path.exists(video.video_path):
         return JSONResponse({'error': 'Video not found'}, status_code=404)
+    mime_type, _ = mimetypes.guess_type(video.video_path)
     def iterfile():
         with open(video.video_path, mode='rb') as file_like:
             yield from file_like
-    return StreamingResponse(iterfile(), media_type='video/mp4')
+    return StreamingResponse(iterfile(), media_type=mime_type or 'application/octet-stream')
 
 # Update metadata for a video
 @router.put('/videos/{video_id}')
