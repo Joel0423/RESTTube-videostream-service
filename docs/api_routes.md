@@ -48,7 +48,7 @@
 ## 7. Upload Video
 **POST** `/videos/upload`
 - **Description:** Upload a new video file. Generates a thumbnail and stores metadata.
-- **Form Data:**
+- **Form Data: only for the file**
   - `user_id` (int): ID of the uploader
   - `file` (UploadFile): Video file
   - `title` (str, optional): Title of the video
