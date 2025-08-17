@@ -1,5 +1,5 @@
 from sqlalchemy import Column, Integer, String, Text
-from app.db.session import Base
+from app.db_session import Base
 
 class Video(Base):
     __tablename__ = 'videos'

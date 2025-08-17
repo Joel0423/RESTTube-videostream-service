@@ -1,6 +1,5 @@
-from app.models.video import Video
-from app.db.session import SessionLocal
-
+from app.video_model import Video
+from app.db_session import SessionLocal
 
 def get_videos_by_user(user_id):
     db = SessionLocal()
@@ -63,3 +62,4 @@ def delete_videos_by_user(user_id):
     db.commit()
     db.close()
     return len(videos)
+

@@ -1,6 +1,7 @@
 from fastapi import FastAPI
-from app.api import videos
+from fastapi.staticfiles import StaticFiles
+from app.routes import router
 
 app = FastAPI()
 
-app.include_router(videos.router)
+app.include_router(router)

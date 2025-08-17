@@ -3,20 +3,23 @@ import os
 from fastapi.responses import StreamingResponse, FileResponse, JSONResponse
 import random
 import string
-from app.models.video import Video
-from app.crud.video import (
+from app.video_model import Video
+from app.video_crud import (
     get_videos_by_user,
     get_video_by_id,
     update_video_metadata,
     delete_video_by_id,
-    add_video
+    add_video,
+    delete_videos_by_user,
+    get_all_videos
 )
 from app.services.thumbnail import generate_thumbnail
 from app.services.user_client import get_user_info
 from app.services.comments_client import cascade_delete_comments
 
-VIDEO_DIR = 'app/videos'
-THUMBNAIL_DIR = 'app/thumbnails'
+STATIC_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'static'))
+VIDEO_DIR = os.path.join(STATIC_DIR, 'videos')
+THUMBNAIL_DIR = os.path.join(STATIC_DIR, 'thumbnails')
 os.makedirs(VIDEO_DIR, exist_ok=True)
 os.makedirs(THUMBNAIL_DIR, exist_ok=True)
 
@@ -124,7 +127,6 @@ def upload_video(user_id: int, file: UploadFile = File(...), title: str = '', de
 # List all videos
 @router.get('/videos')
 def list_all_videos():
-    from app.crud.video import get_all_videos
     videos = get_all_videos()
     return [
         {
@@ -157,6 +159,5 @@ def delete_all_user_videos(user_id: int):
         except Exception:
             pass
         deleted_count += 1
-    from app.crud.video import delete_videos_by_user
     delete_videos_by_user(user_id)
     return {'message': f'Deleted {deleted_count} videos for user {user_id}'}
