@@ -1,6 +1,4 @@
 from fastapi import APIRouter, UploadFile, File, Response
-
-
 import os
 from fastapi.responses import StreamingResponse, FileResponse, JSONResponse
 import random
@@ -120,3 +118,20 @@ def upload_video(user_id: int, file: UploadFile = File(...), title: str = '', de
     # Store metadata
     video = add_video(user_id, title, description, video_path, thumbnail_path)
     return {'video_id': video.video_id, 'message': 'Video uploaded'}
+
+# List all videos
+@router.get('/videos')
+def list_all_videos():
+    from app.crud.video import get_all_videos
+    videos = get_all_videos()
+    return [
+        {
+            'video_id': v.video_id,
+            'title': v.title,
+            'description': v.description,
+            'video_path': v.video_path,
+            'thumbnail_path': v.thumbnail_path,
+            'user_id': v.user_id
+        }
+        for v in videos
+    ]

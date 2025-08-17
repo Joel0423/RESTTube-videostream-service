@@ -8,6 +8,12 @@ def get_videos_by_user(user_id):
     db.close()
     return videos
 
+def get_all_videos():
+    db = SessionLocal()
+    videos = db.query(Video).all()
+    db.close()
+    return videos
+
 def get_video_by_id(video_id):
     db = SessionLocal()
     video = db.query(Video).filter(Video.video_id == video_id).first()
