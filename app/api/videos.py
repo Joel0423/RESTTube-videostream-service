@@ -133,7 +133,8 @@ def list_all_videos():
             'description': v.description,
             'video_path': v.video_path,
             'thumbnail_path': v.thumbnail_path,
-            'user_id': v.user_id
+            'user_id': v.user_id,
+            'uploader': get_user_info(v.user_id)
         }
         for v in videos
     ]

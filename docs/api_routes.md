@@ -55,5 +55,10 @@
   - `description` (str, optional): Description of the video
 - **Response:** Video ID and success message
 
+## 8. Get all Videos
+
+**GET** `/videos`
+- **Description:** Get all videos
+- **Response:** Video metadata object
 ---
 All responses are in JSON except for streaming and image endpoints.
