@@ -138,3 +138,25 @@ def list_all_videos():
         }
         for v in videos
     ]
+
+# Delete all videos for a user
+@router.delete('/users/{user_id}/videos')
+def delete_all_user_videos(user_id: int):
+    videos = get_videos_by_user(user_id)
+    deleted_count = 0
+    for video in videos:
+        # Delete video file
+        if video.video_path and os.path.exists(video.video_path):
+            os.remove(video.video_path)
+        # Delete thumbnail
+        if video.thumbnail_path and os.path.exists(video.thumbnail_path):
+            os.remove(video.thumbnail_path)
+        # Cascade delete comments
+        try:
+            cascade_delete_comments(video.video_id)
+        except Exception:
+            pass
+        deleted_count += 1
+    from app.crud.video import delete_videos_by_user
+    delete_videos_by_user(user_id)
+    return {'message': f'Deleted {deleted_count} videos for user {user_id}'}

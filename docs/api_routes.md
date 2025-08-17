@@ -60,5 +60,13 @@
 **GET** `/videos`
 - **Description:** Get all videos
 - **Response:** Video metadata object
+
+## 9. Delete All Videos for a User
+
+**DELETE** `/users/{user_id}/videos`
+- **Description:** Delete all videos for a user, including files, thumbnails, and cascade delete comments.
+- **Path Parameter:**
+  - `user_id` (int): ID of the user
+- **Response:** Success message with count of deleted videos
 ---
 All responses are in JSON except for streaming and image endpoints.

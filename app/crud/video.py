@@ -54,3 +54,12 @@ def add_video(user_id, title, description, video_path, thumbnail_path):
     db.refresh(video)
     db.close()
     return video
+
+def delete_videos_by_user(user_id):
+    db = SessionLocal()
+    videos = db.query(Video).filter(Video.user_id == user_id).all()
+    for video in videos:
+        db.delete(video)
+    db.commit()
+    db.close()
+    return len(videos)
